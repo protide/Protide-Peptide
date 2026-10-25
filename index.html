@@ -4,55 +4,58 @@
 <title>PROTIDE PEPTIDES - Order Form</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--acc:#38bdf8;--hov:#0284c7;--tx:#f8fafc;--tx2:#94a3b8;--bd:#334155}
+:root{--bg:#0f172a;--card:#1e293b;--acc:#38bdf8;--tx:#f8fafc;--tx2:#94a3b8;--bd:#334155}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--tx);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
-.container{width:100%;max-width:700px;background:var(--card);border-radius:20px;border:1px solid var(--bd);box-shadow:0 20px 25px -5px rgba(0,0,0,.5);overflow:hidden}
-.header{text-align:center;padding:30px 20px 20px;background:linear-gradient(180deg,rgba(56,189,248,.1),transparent);border-bottom:1px solid var(--bd)}
-.logo{width:180px;height:180px;margin:0 auto 15px;border-radius:50%;background:#fff;border:3px solid var(--bd);overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+body{background:var(--bg);color:var(--tx);display:flex;justify-content:center;padding:20px}
+.container{width:100%;max-width:700px;background:var(--card);border-radius:20px;border:1px solid var(--bd);overflow:hidden}
+.header{text-align:center;padding:30px 20px 20px;border-bottom:1px solid var(--bd)}
+.logo{width:180px;height:180px;margin:0 auto 15px;border-radius:50%;background:#fff;border:3px solid var(--bd);overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
-h1{font-size:24px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:24px;letter-spacing:1.5px}
 .header p{color:var(--tx2);font-size:14px;margin-top:5px}
 .bonus{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:8px}
-.notice{border:1px solid var(--acc);background:rgba(56,189,248,.1);color:var(--acc);padding:10px 15px;border-radius:8px;margin:15px 25px 0;text-align:center;font-size:13px;font-weight:500}
+.notice{border:1px solid var(--acc);color:var(--acc);padding:10px;border-radius:8px;margin:15px 25px 0;text-align:center;font-size:13px}
 .links{padding:10px 25px 0;display:flex;flex-direction:column;gap:10px}
-.btn-link{display:block;padding:12px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;text-align:center}
-.btn-link:hover{background:var(--acc);color:var(--bg)}
+.btn-link{padding:12px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;text-align:center}
 .catalog{padding:25px}
 .card{display:grid;grid-template-columns:80px 1fr auto;gap:15px;align-items:center;padding:16px;margin-bottom:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:12px}
 .card.noimg{grid-template-columns:1fr auto}
-.card:hover{border-color:var(--acc)}
 .card.off{opacity:.65}
-.pimg{width:80px;height:80px;border-radius:8px;overflow:hidden;border:1px solid var(--bd);background:#fff}
+.pimg{width:80px;height:80px;border-radius:8px;overflow:hidden;background:#fff}
 .pimg img{width:100%;height:100%;object-fit:contain}
 .title{font-size:15px;font-weight:600;margin-bottom:4px}
 .items{list-style:none;margin:6px 0 8px}
 .items li{font-size:12px;color:var(--tx2);line-height:1.4}
 .items li:before{content:"• ";color:var(--acc)}
 .price{font-size:14px;color:var(--acc);font-weight:500}
-.badge{font-size:12px;font-weight:700;text-transform:uppercase;margin-top:2px}
-.badge.out{color:#f43f5e}.badge.soon{color:#f59e0b}
-.qty{display:flex;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
-.qty button{width:34px;height:34px;background:none;border:none;color:var(--tx);font-size:18px;font-weight:600;cursor:pointer}
-.qty button:hover{background:var(--bd)}
-.qty button:disabled{color:var(--tx2);cursor:not-allowed;background:none}
-.qty span{width:36px;text-align:center;font-size:14px;font-weight:600}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase}
+.out{color:#f43f5e}.soon{color:#f59e0b}
+.qty{display:flex;align-items:center;border:1px solid var(--bd);border-radius:8px}
+.qty button{width:34px;height:34px;background:none;border:none;color:var(--tx);font-size:18px;cursor:pointer}
+.qty button:disabled{color:var(--tx2);cursor:not-allowed}
+.qty span{width:36px;text-align:center;font-weight:600}
 .details{padding:0 25px 25px}
-.details h3{font-size:16px;margin-bottom:12px}
+.details h3{margin-bottom:12px}
 .fg{margin-bottom:12px}
-.fg label{display:block;font-size:12px;font-weight:500;color:var(--tx2);margin-bottom:6px;text-transform:uppercase}
-.fg input,.fg textarea{width:100%;padding:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;outline:none}
-.fg input:focus,.fg textarea:focus{border-color:var(--acc)}
+.fg label{display:block;font-size:12px;color:var(--tx2);margin-bottom:6px;text-transform:uppercase}
+input,textarea{width:100%;padding:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
 .summary{padding:20px 25px;background:rgba(15,23,42,.8);border-top:1px solid var(--bd)}
-.total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;margin-bottom:20px}
+.promo{display:flex;gap:8px}
+.promo input{text-transform:uppercase}
+.promo button{padding:0 18px;background:none;border:1px solid var(--acc);color:var(--acc);border-radius:8px;font-weight:600;cursor:pointer}
+#promo-msg{font-size:12px;min-height:16px;margin:6px 0 14px}
+.ok{color:#22c55e}.bad{color:#f43f5e}
+.row{display:flex;justify-content:space-between;align-items:center}
+#disc-row{display:none;color:#22c55e;font-size:14px;margin-bottom:8px}
+.total{font-size:18px;font-weight:700;margin-bottom:20px}
 #total-price{color:var(--acc);font-size:22px}
 .pay{background:#fff;border-radius:12px;padding:20px;margin-bottom:20px;color:#1e293b;text-align:center}
-.pay h3{color:#7b1fa2;font-size:16px;margin-bottom:12px;text-transform:uppercase}
+.pay h3{color:#7b1fa2;margin-bottom:12px;text-transform:uppercase}
 .qr{width:150px;height:150px;margin:0 auto 12px;border:2px solid #e2e8f0;border-radius:8px;padding:4px}
 .qr img{width:100%;height:100%;object-fit:contain}
-.pay p{font-size:13px;color:#475569;line-height:1.4;max-width:380px;margin:0 auto}
-#checkout-btn{width:100%;padding:16px;background:var(--acc);color:var(--bg);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px}
-#checkout-btn:hover{background:var(--hov);color:#fff}
+.pay p{font-size:13px;color:#475569;line-height:1.4}
+#checkout-btn{width:100%;padding:16px;background:var(--acc);color:var(--bg);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-transform:uppercase}
 #checkout-btn:disabled{background:var(--bd);color:var(--tx2);cursor:not-allowed}
 .disclaimer{margin-top:15px;font-size:11px;color:var(--tx2);text-align:center;line-height:1.4}
 </style></head>
@@ -78,7 +81,10 @@ h1{font-size:24px;letter-spacing:1.5px;text-transform:uppercase}
     <div class="fg"><label>Delivery Address *</label><textarea id="cust-address" rows="3" placeholder="Enter street address, unit number, postal code" oninput="calc()"></textarea></div>
   </div>
   <div class="summary">
-    <div class="total"><span>Total Amount:</span><span id="total-price">$0.00</span></div>
+    <div class="promo"><input id="promo-input" placeholder="Promo code"><button type="button" onclick="applyPromo()">Apply</button></div>
+    <div id="promo-msg"></div>
+    <div class="row" id="disc-row"><span>Promo discount</span><span id="disc-amt"></span></div>
+    <div class="row total"><span>Total Amount:</span><span id="total-price">$0.00</span></div>
     <div class="pay">
       <h3>Scan &amp; Pay via PayNow</h3>
       <div class="qr"><img src="paynow.png" alt="PayNow QR" onerror="this.onerror=null;this.src='paynow.jpg'"></div>
@@ -100,19 +106,29 @@ const P=[
 {id:7,n:"Kit A",p:8,items:["5x 1ml Syringe 31G 6mm","1x 3ml Syringe 25G","7x Alcohol Swab 70%"]},
 {id:8,n:"Kit B",p:15,items:["10x 1ml Syringe 31G 6mm","2x 3ml Syringe 25G","14x Alcohol Swab 70%"]}
 ];
+const PROMOS={PPDEC20:.2}; // CODE: discount rate
 const q={},$=i=>document.getElementById(i),m=n=>"$"+n.toFixed(2);
+let code="",rate=0;
 P.forEach(x=>q[x.id]=0);
+
+function applyPromo(){
+  const c=$("promo-input").value.trim().toUpperCase();
+  rate=PROMOS[c]||0;code=rate?c:"";
+  $("promo-msg").className=rate?"ok":"bad";
+  $("promo-msg").innerText=rate?`✓ ${c} applied: ${rate*100}% off`:"Invalid promo code";
+  calc();
+}
 
 function render(){
   $("catalog").innerHTML=P.map(x=>{
     const d=x.s?"disabled":"";
-    const badge=x.s=="soon"?'<div class="badge soon">Coming Soon</div>':x.s=="out"?'<div class="badge out">Out of Stock</div>':"";
     return `<div class="card ${x.s?"off":""} ${x.img?"":"noimg"}">
       ${x.img?`<div class="pimg"><img src="${x.img}" alt="${x.n}"></div>`:""}
       <div>
         <div class="title">${x.n}</div>
         ${x.items?`<ul class="items">${x.items.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}
-        ${x.s=="out"?"":`<div class="price">${m(x.p)}</div>`}${badge}
+        ${x.s=="out"?"":`<div class="price">${m(x.p)}</div>`}
+        ${x.s=="soon"?'<div class="badge soon">Coming Soon</div>':x.s=="out"?'<div class="badge out">Out of Stock</div>':""}
       </div>
       <div class="qty">
         <button type="button" onclick="upd(${x.id},-1)" ${d}>-</button>
@@ -125,28 +141,26 @@ function render(){
 
 function upd(id,c){
   if(q[id]+c<0)return;
-  q[id]+=c;
-  $("qty-"+id).innerText=q[id];
-  calc();
+  q[id]+=c;$("qty-"+id).innerText=q[id];calc();
 }
 
+const sub=()=>P.reduce((t,x)=>t+(x.s?0:q[x.id]*x.p),0);
+
 function calc(){
-  let t=0,n=0;
-  P.filter(x=>!x.s).forEach(x=>{t+=q[x.id]*x.p;n+=q[x.id]});
-  $("total-price").innerText=m(t);
-  const ok=n>0&&["cust-name","cust-phone","cust-address"].every(i=>$(i).value.trim());
-  $("checkout-btn").disabled=!ok;
+  const t=sub(),d=t*rate;
+  $("disc-row").style.display=d?"flex":"none";
+  $("disc-amt").innerText="-"+m(d);
+  $("total-price").innerText=m(t-d);
+  $("checkout-btn").disabled=!(t>0&&["cust-name","cust-phone","cust-address"].every(i=>$(i).value.trim()));
 }
 
 function sendOrder(){
-  const v=i=>$(i).value.trim(),line="-------------------------------\n";
-  let t=0,s="🛒 NEW ORDER - PROTIDE PEPTIDES\n"+line+
-    `👤 Name: ${v("cust-name")}\n📞 Contact: ${v("cust-phone")}\n📍 Address: ${v("cust-address")}\n`+line;
-  P.filter(x=>!x.s&&q[x.id]>0).forEach(x=>{
-    const l=q[x.id]*x.p;t+=l;
-    s+=`• ${q[x.id]}x ${x.n} - ${m(l)}\n`;
-  });
-  s+=line+`💰 Total: ${m(t)}\n💳 Payment: PayNow (screenshot attached)\n`;
+  const v=i=>$(i).value.trim(),L="-------------------------------\n",t=sub(),d=t*rate;
+  const s="🛒 NEW ORDER - PROTIDE PEPTIDES\n"+L+
+    `👤 Name: ${v("cust-name")}\n📞 Contact: ${v("cust-phone")}\n📍 Address: ${v("cust-address")}\n`+L+
+    P.filter(x=>!x.s&&q[x.id]).map(x=>`• ${q[x.id]}x ${x.n} - ${m(q[x.id]*x.p)}\n`).join("")+
+    (d?L+`🏷️ Promo ${code}: -${m(d)}\n`:"")+
+    L+`💰 Total: ${m(t-d)}\n💳 Payment: PayNow (screenshot attached)\n`;
   window.open("https://t.me/Papapepprotide?text="+encodeURIComponent(s),"_blank");
 }
 
