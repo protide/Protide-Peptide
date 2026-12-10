@@ -115,4 +115,74 @@ const P=[
 {id:7,n:"Kit A",p:8,items:["5x 1ml Syringe 31G 6mm","1x 3ml Syringe 25G","7x Alcohol Swab 70%"]},
 {id:8,n:"Kit B",p:15,items:["10x 1ml Syringe 31G 6mm","2x 3ml Syringe 25G","14x Alcohol Swab 70%"]}
 ];
-const
+const PROMOS={PPDEC20:.2}; // CODE: discount rate
+const q={},$=i=>document.getElementById(i),m=n=>"$"+n.toFixed(2);
+let code="",rate=0;
+P.forEach(x=>q[x.id]=0);
+
+function applyPromo(){
+  const c=$("promo-input").value.trim().toUpperCase();
+  rate=PROMOS[c]||0;code=rate?c:"";
+  $("promo-msg").className=rate?"ok":"bad";
+  $("promo-msg").innerText=rate?`✓ ${c} applied: ${rate*100}% off`:"Invalid promo code";
+  calc();
+}
+
+function render(){
+  $("catalog").innerHTML=P.map(x=>{
+    const d=x.s?"disabled":"";
+    return `<div class="card ${x.s?"off":""} ${x.img?"":"noimg"}">
+      ${x.img?`<div class="pimg" onclick="openZoom('${x.img}')"><img src="${x.img}" alt="${x.n}"></div>`:""}
+      <div>
+        <div class="title">${x.n}</div>
+        ${x.items?`<ul class="items">${x.items.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}
+        ${x.s=="out"?"":`<div class="price">${m(x.p)}</div>`}
+        ${x.s=="soon"?'<div class="badge soon">Coming Soon</div>':x.s=="out"?'<div class="badge out">Out of Stock</div>':""}
+      </div>
+      <div class="qty">
+        <button type="button" onclick="upd(${x.id},-1)" ${d}>-</button>
+        <span id="qty-${x.id}">0</span>
+        <button type="button" onclick="upd(${x.id},1)" ${d}>+</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function openZoom(src){
+  $("zoom-img").src=src;
+  $("zoom").classList.add("show");
+}
+function closeZoom(){
+  $("zoom").classList.remove("show");
+  $("zoom-img").src="";
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
+
+function upd(id,c){
+  if(q[id]+c<0)return;
+  q[id]+=c;$("qty-"+id).innerText=q[id];calc();
+}
+
+const sub=()=>P.reduce((t,x)=>t+(x.s?0:q[x.id]*x.p),0);
+
+function calc(){
+  const t=sub(),d=t*rate;
+  $("disc-row").style.display=d?"flex":"none";
+  $("disc-amt").innerText="-"+m(d);
+  $("total-price").innerText=m(t-d);
+  $("checkout-btn").disabled=!(t>0&&["cust-name","cust-phone","cust-address"].every(i=>$(i).value.trim()));
+}
+
+function sendOrder(){
+  const v=i=>$(i).value.trim(),L="-------------------------------\n",t=sub(),d=t*rate;
+  const s="🛒 NEW ORDER - PROTIDE PEPTIDES\n"+L+
+    `👤 Name: ${v("cust-name")}\n📞 Contact: ${v("cust-phone")}\n📍 Address: ${v("cust-address")}\n`+L+
+    P.filter(x=>!x.s&&q[x.id]).map(x=>`• ${q[x.id]}x ${x.n} - ${m(q[x.id]*x.p)}\n`).join("")+
+    (d?L+`🏷️ Promo ${code}: -${m(d)}\n`:"")+
+    L+`💰 Total: ${m(t-d)}\n💳 Payment: PayNow (screenshot attached)\n`;
+  window.open("https://t.me/Papapepprotide?text="+encodeURIComponent(s),"_blank");
+}
+
+render();calc();
+</script>
+</body></html>
