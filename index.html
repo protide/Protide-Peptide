@@ -15,17 +15,20 @@ h1{font-size:24px;letter-spacing:1.5px}
 .header p{color:var(--tx2);font-size:14px;margin-top:5px}
 .bonus{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:8px}
 .notice{border:1px solid var(--acc);color:var(--acc);padding:10px;border-radius:8px;margin:15px 25px 0;text-align:center;font-size:13px}
-.catalog{padding:25px}
-.card{display:grid;grid-template-columns:80px 1fr auto;gap:15px;align-items:center;padding:16px;margin-bottom:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:12px}
-.card.noimg{grid-template-columns:1fr auto}
+.catalog{padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:14px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:12px}
+.card .info{flex:1;width:100%}
+.card.noimg{grid-column:1/-1;flex-direction:row;text-align:left;justify-content:space-between;gap:15px}
 .card.off{opacity:.65}
-.pimg{width:80px;height:80px;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.pimg{width:120px;height:120px;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
 .pimg img{width:100%;height:100%;object-fit:contain}
-.title{font-size:15px;font-weight:600;margin-bottom:4px}
+.title{font-size:14px;font-weight:600;margin-bottom:4px}
 .items{list-style:none;margin:6px 0 8px}
 .items li{font-size:12px;color:var(--tx2);line-height:1.4}
 .items li:before{content:"• ";color:var(--acc)}
 .price{font-size:14px;color:var(--acc);font-weight:500}
+.was{color:var(--tx2);text-decoration:line-through;margin-right:6px;font-weight:400}
+.promo-note{font-size:12px;color:#f59e0b;font-weight:600;margin-top:3px}
 .badge{font-size:12px;font-weight:700;text-transform:uppercase}
 .out{color:#f43f5e}.soon{color:#f59e0b}
 .qty{display:flex;align-items:center;border:1px solid var(--bd);border-radius:8px}
@@ -60,6 +63,12 @@ input:focus,textarea:focus{border-color:var(--acc)}
 #zoom.show{display:flex}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px}
 #zoom-close{position:absolute;top:16px;right:20px;color:#fff;font-size:32px;line-height:1;cursor:pointer}
+@media(max-width:420px){
+  .catalog{padding:12px;gap:8px}
+  .card{padding:10px}
+  .pimg{width:100px;height:100px}
+  .title{font-size:13px}
+}
 </style></head>
 <body>
 <div class="container">
@@ -99,15 +108,16 @@ input:focus,textarea:focus{border-color:var(--acc)}
 
 <script>
 // s: "out" = Out of Stock, "soon" = Coming Soon (leave out if available)
+// was: original price shown crossed out, note: small line under the price
 const P=[
 {id:1,n:"Retatrutide 10mg 3ml vial",p:100,img:"Rt10.png"},
 {id:2,n:"Retatrutide 20mg 3ml vial",p:180,img:"Rt20.png"},
-{id:3,n:"Klow 80mg vial",p:150,img:"klow.png"},
+{id:3,n:"Klow 80mg vial",p:120,img:"klow.png"},
 {id:4,n:"Tesamorelin 10mg + Ipamoralin 5mg blend vial 15mg",p:150,img:"tesa+ipa.png"},
-{id:5,n:"Super Shred 10ml vial",p:140,img:"Supershred.jpg"},
+{id:5,n:"Super Shred 10ml vial",p:80,img:"Supershred.jpg"},
 {id:9,n:"Gluta-1500 Glutathione 1500mg vial",p:80,img:"gluta1500.jpeg"},
 {id:10,n:"CAG-5 Cagrilintide 5mg vial",p:80,img:"cag5.jpeg"},
-{id:11,n:"Mots-C 20mg vial",p:80,img:"motsC.jpeg"},
+{id:11,n:"Mots-C 20mg vial",p:80,was:120,note:"Discounted while stock last",img:"motsC.jpeg"},
 {id:12,n:"SS-31 Elamipretide 10mg vial",p:80,img:"ss31.jpeg"},
 {id:13,n:"GHK100 GHK-Cu 100mg vial",p:50,img:"ghk100.jpeg"},
 {id:14,n:"Bacteriostatic Water 3ml",p:4,img:"bac3.jpeg"},
@@ -115,7 +125,7 @@ const P=[
 {id:7,n:"Kit A",p:8,items:["5x 1ml Syringe 31G 6mm","1x 3ml Syringe 25G","7x Alcohol Swab 70%"]},
 {id:8,n:"Kit B",p:15,items:["10x 1ml Syringe 31G 6mm","2x 3ml Syringe 25G","14x Alcohol Swab 70%"]}
 ];
-const PROMOS={PPDEC20:.2}; // CODE: discount rate
+const PROMOS={}; // CODE: discount rate, e.g. {NEWCODE:.1}
 const q={},$=i=>document.getElementById(i),m=n=>"$"+n.toFixed(2);
 let code="",rate=0;
 P.forEach(x=>q[x.id]=0);
@@ -133,10 +143,11 @@ function render(){
     const d=x.s?"disabled":"";
     return `<div class="card ${x.s?"off":""} ${x.img?"":"noimg"}">
       ${x.img?`<div class="pimg" onclick="openZoom('${x.img}')"><img src="${x.img}" alt="${x.n}"></div>`:""}
-      <div>
+      <div class="info">
         <div class="title">${x.n}</div>
         ${x.items?`<ul class="items">${x.items.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}
-        ${x.s=="out"?"":`<div class="price">${m(x.p)}</div>`}
+        ${x.s=="out"?"":`<div class="price">${x.was?`<span class="was">${m(x.was)}</span>`:""}${m(x.p)}</div>`}
+        ${x.note&&x.s!="out"?`<div class="promo-note">${x.note}</div>`:""}
         ${x.s=="soon"?'<div class="badge soon">Coming Soon</div>':x.s=="out"?'<div class="badge out">Out of Stock</div>':""}
       </div>
       <div class="qty">
