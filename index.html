@@ -15,6 +15,9 @@ h1{font-size:24px;letter-spacing:1.5px}
 .header p{color:var(--tx2);font-size:14px;margin-top:5px}
 .bonus{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:8px}
 .notice{border:1px solid var(--acc);color:var(--acc);padding:10px;border-radius:8px;margin:15px 25px 0;text-align:center;font-size:13px}
+.links{padding:10px 25px 0;display:flex;flex-direction:column;gap:10px}
+.btn-link{padding:12px;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:8px;font-size:14px;font-weight:600;text-align:center;cursor:pointer;width:100%}
+.btn-link:hover{background:rgba(56,189,248,.1)}
 .catalog{padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:14px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:12px}
 .card .info{flex:1;width:100%}
@@ -63,6 +66,10 @@ input:focus,textarea:focus{border-color:var(--acc)}
 #zoom.show{display:flex}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px}
 #zoom-close{position:absolute;top:16px;right:20px;color:#fff;font-size:32px;line-height:1;cursor:pointer}
+#sumview{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:1001;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:60px 12px 30px}
+#sumview.show{display:block}
+#sumview img{display:block;width:100%;max-width:900px;margin:0 auto;border-radius:12px;background:#fff}
+#sumview-close{position:fixed;top:12px;right:18px;color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:1002}
 @media(max-width:420px){
   .catalog{padding:12px;gap:8px}
   .card{padding:10px}
@@ -79,6 +86,9 @@ input:focus,textarea:focus{border-color:var(--acc)}
     <span class="bonus">Every product comes with Bacteriostatic Water (3ml or 10ml, depending on the product purchased)</span>
   </div>
   <div class="notice">🚚 Standard Delivery Time: <strong>3 – 5 Days</strong></div>
+  <div class="links">
+    <button type="button" class="btn-link" onclick="openSummary()">🧪 Product Summary (What each product is for)</button>
+  </div>
   <div class="catalog" id="catalog"></div>
   <div class="details">
     <h3>Delivery Information</h3>
@@ -104,6 +114,11 @@ input:focus,textarea:focus{border-color:var(--acc)}
 <div id="zoom" onclick="closeZoom()">
   <span id="zoom-close">&times;</span>
   <img id="zoom-img" src="" alt="">
+</div>
+
+<div id="sumview" onclick="closeSummary()">
+  <span id="sumview-close">&times;</span>
+  <img src="Product_summary_catalog_1.jpg" alt="Product Summary">
 </div>
 
 <script>
@@ -167,7 +182,14 @@ function closeZoom(){
   $("zoom").classList.remove("show");
   $("zoom-img").src="";
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeZoom()});
+function openSummary(){
+  $("sumview").classList.add("show");
+  $("sumview").scrollTop=0;
+}
+function closeSummary(){
+  $("sumview").classList.remove("show");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeZoom();closeSummary();}});
 
 function upd(id,c){
   if(q[id]+c<0)return;
