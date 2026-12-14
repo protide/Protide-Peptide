@@ -7,7 +7,14 @@
 :root{--bg:#0f172a;--card:#1e293b;--acc:#38bdf8;--tx:#f8fafc;--tx2:#94a3b8;--bd:#334155}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,sans-serif}
 body{background:var(--bg);color:var(--tx);display:flex;justify-content:center;padding:20px}
-.container{width:100%;max-width:700px;background:var(--card);border-radius:20px;border:1px solid var(--bd);overflow:hidden}
+.container{width:100%;max-width:700px;background:var(--card);border-radius:20px;border:1px solid var(--bd);overflow:clip}
+/* ---------- TABS ---------- */
+.tabs{display:flex;position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd)}
+.tab{flex:1;padding:16px 10px;background:none;border:none;border-bottom:3px solid transparent;color:var(--tx2);font-size:14px;font-weight:600;cursor:pointer}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.view[hidden]{display:none}
+/* ---------- ORDER FORM ---------- */
 .header{text-align:center;padding:30px 20px 20px;border-bottom:1px solid var(--bd)}
 .logo{width:180px;height:180px;margin:0 auto 15px;border-radius:50%;background:#fff;border:3px solid var(--bd);overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
@@ -42,8 +49,8 @@ h1{font-size:24px;letter-spacing:1.5px}
 .details h3{margin-bottom:12px}
 .fg{margin-bottom:12px}
 .fg label{display:block;font-size:12px;color:var(--tx2);margin-bottom:6px;text-transform:uppercase}
-input,textarea{width:100%;padding:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;outline:none}
-input:focus,textarea:focus{border-color:var(--acc)}
+#view-order input,#view-order textarea{width:100%;padding:12px;background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;outline:none}
+#view-order input:focus,#view-order textarea:focus{border-color:var(--acc)}
 .summary{padding:20px 25px;background:rgba(15,23,42,.8);border-top:1px solid var(--bd)}
 .promo{display:flex;gap:8px}
 .promo input{text-transform:uppercase}
@@ -76,39 +83,122 @@ input:focus,textarea:focus{border-color:var(--acc)}
   .pimg{width:100px;height:100px}
   .title{font-size:13px}
 }
+
+/* ---------- PEPTIDE CALCULATOR (scoped to #view-calc) ---------- */
+#view-calc{--text:#f8fafc;--muted:#94a3b8;--line:#334155;--accent:#38bdf8;--accent-t:#0f172a;--fill:#1e6f99;--warn:#fb7185;--ok:#22c55e;padding:20px;line-height:1.4}
+#view-calc .ccard{background:rgba(15,23,42,.6);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin-bottom:16px}
+#view-calc h1{font-size:22px;text-align:center;margin:4px 0 4px;letter-spacing:0}
+#view-calc .sub{text-align:center;color:var(--warn);font-size:12px;margin:0 0 14px}
+#view-calc h2{font-size:18px;text-align:center;margin:18px 0 10px}
+#view-calc h2:first-of-type{margin-top:4px}
+#view-calc .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+#view-calc .chip{border:2px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer}
+#view-calc .chip:hover{border-color:var(--accent)}
+#view-calc .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+#view-calc .field{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;padding:0 16px;background:transparent}
+#view-calc .field:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#view-calc .field input{flex:1;width:auto;min-width:0;border:0;border-radius:0;background:transparent;color:var(--text);font-size:18px;padding:12px 0}
+#view-calc .field span{color:var(--muted);font-size:16px;padding-left:8px}
+#view-calc .field select{width:auto;border:0;border-radius:0;background:transparent;color:var(--text);font-size:17px;font-weight:700;padding:10px 0 10px 8px}
+#view-calc .field select option,#view-calc select option{background:#1e293b;color:#f8fafc}
+#view-calc select{width:100%;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:16px;padding:12px 16px}
+#view-calc .crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#view-calc .crow:last-of-type{border-bottom:0}
+#view-calc .crow b{text-align:right}
+#view-calc .big{text-align:center;margin:6px 0 2px;font-size:15px;color:var(--muted)}
+#view-calc .bignum{text-align:center;font-size:40px;font-weight:700;margin:0 0 6px}
+#view-calc #msg{text-align:center;font-weight:700;margin:8px 0 0;min-height:1.4em}
+#view-calc .wrapsvg{overflow-x:auto}
+#view-calc svg{width:100%;height:auto;display:block}
+#view-calc .foot{color:var(--muted);font-size:12px;text-align:center;margin:0 8px}
 </style></head>
 <body>
 <div class="container">
-  <div class="header">
-    <div class="logo"><img src="PPlogo.jpg" alt="Logo"></div>
-    <h1>PROTIDE PEPTIDES</h1>
-    <p>Select item quantities below to place your order</p>
-    <span class="bonus">Every product comes with Bacteriostatic Water (3ml or 10ml, depending on the product purchased)</span>
-  </div>
-  <div class="notice">🚚 Standard Delivery Time: <strong>3 – 5 Days</strong></div>
-  <div class="links">
-    <button type="button" class="btn-link" onclick="openSummary()">🧪 Product Summary (What each product is for)</button>
-  </div>
-  <div class="catalog" id="catalog"></div>
-  <div class="details">
-    <h3>Delivery Information</h3>
-    <div class="fg"><label>Full Name *</label><input id="cust-name" placeholder="Enter your full name" oninput="calc()"></div>
-    <div class="fg"><label>Contact Number *</label><input id="cust-phone" type="tel" placeholder="Enter phone number" oninput="calc()"></div>
-    <div class="fg"><label>Delivery Address *</label><textarea id="cust-address" rows="3" placeholder="Enter street address, unit number, postal code" oninput="calc()"></textarea></div>
-  </div>
-  <div class="summary">
-    <div class="promo"><input id="promo-input" placeholder="Promo code"><button type="button" onclick="applyPromo()">Apply</button></div>
-    <div id="promo-msg"></div>
-    <div class="row" id="disc-row"><span>Promo discount</span><span id="disc-amt"></span></div>
-    <div class="row total"><span>Total Amount:</span><span id="total-price">$0.00</span></div>
-    <div class="pay">
-      <h3>Scan &amp; Pay via PayNow</h3>
-      <div class="qr"><img src="paynow.png" alt="PayNow QR" onerror="this.onerror=null;this.src='paynow.jpg'"></div>
-      <p>Scan the QR code to complete payment. Click below to send your order details and attach your payment screenshot to <strong>@Papapepprotide</strong> on Telegram.</p>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab on" role="tab" data-tab="order" aria-selected="true">🛒 Order Form</button>
+    <button type="button" class="tab" role="tab" data-tab="calc" aria-selected="false">🧮 Calculator</button>
+  </nav>
+
+  <!-- ===================== ORDER TAB ===================== -->
+  <div class="view" id="view-order">
+    <div class="header">
+      <div class="logo"><img src="PPlogo.jpg" alt="Logo"></div>
+      <h1>PROTIDE PEPTIDES</h1>
+      <p>Select item quantities below to place your order</p>
+      <span class="bonus">Every product comes with Bacteriostatic Water (3ml or 10ml, depending on the product purchased)</span>
     </div>
-    <button id="checkout-btn" onclick="sendOrder()" disabled>Send Order via Telegram</button>
-    <div class="disclaimer"><strong>All products sold by Protide are strictly intended for research purposes only. Protide will not be held liable or responsible for any health issues, adverse effects, or consequences resulting from the misuse or abuse of these products. Users assume full personal responsibility and use all items entirely at their own risk.</strong></div>
+    <div class="notice">🚚 Standard Delivery Time: <strong>3 – 5 Days</strong></div>
+    <div class="links">
+      <button type="button" class="btn-link" onclick="openSummary()">🧪 Product Summary (What each product is for)</button>
+    </div>
+    <div class="catalog" id="catalog"></div>
+    <div class="details">
+      <h3>Delivery Information</h3>
+      <div class="fg"><label>Full Name *</label><input id="cust-name" placeholder="Enter your full name" oninput="calc()"></div>
+      <div class="fg"><label>Contact Number *</label><input id="cust-phone" type="tel" placeholder="Enter phone number" oninput="calc()"></div>
+      <div class="fg"><label>Delivery Address *</label><textarea id="cust-address" rows="3" placeholder="Enter street address, unit number, postal code" oninput="calc()"></textarea></div>
+    </div>
+    <div class="summary">
+      <div class="promo"><input id="promo-input" placeholder="Promo code"><button type="button" onclick="applyPromo()">Apply</button></div>
+      <div id="promo-msg"></div>
+      <div class="row" id="disc-row"><span>Promo discount</span><span id="disc-amt"></span></div>
+      <div class="row total"><span>Total Amount:</span><span id="total-price">$0.00</span></div>
+      <div class="pay">
+        <h3>Scan &amp; Pay via PayNow</h3>
+        <div class="qr"><img src="paynow.png" alt="PayNow QR" onerror="this.onerror=null;this.src='paynow.jpg'"></div>
+        <p>Scan the QR code to complete payment. Click below to send your order details and attach your payment screenshot to <strong>@Papapepprotide</strong> on Telegram.</p>
+      </div>
+      <button id="checkout-btn" onclick="sendOrder()" disabled>Send Order via Telegram</button>
+      <div class="disclaimer"><strong>All products sold by Protide are strictly intended for research purposes only. Protide will not be held liable or responsible for any health issues, adverse effects, or consequences resulting from the misuse or abuse of these products. Users assume full personal responsibility and use all items entirely at their own risk.</strong></div>
+    </div>
   </div>
+
+  <!-- ===================== CALCULATOR TAB ===================== -->
+  <div class="view" id="view-calc" hidden>
+    <div class="ccard">
+      <h1>Peptide Reconstitution Calculator</h1>
+      <p class="sub">For laboratory research use only. Not medical advice. Verify all values independently.</p>
+
+      <h2>Target dose per draw</h2>
+      <div class="chips" data-for="dose" id="doseChips"></div>
+      <label class="field"><input id="dose" type="number" inputmode="decimal" min="0" step="any" value="250" aria-label="Dose amount"><select id="doseUnit" aria-label="Dose unit"><option value="mcg" selected>mcg</option><option value="mg">mg</option></select></label>
+
+      <h2>Strength of peptide (vial)</h2>
+      <div class="chips" data-for="vial" id="vialChips"></div>
+      <label class="field"><input id="vial" type="number" inputmode="decimal" min="0" step="any" value="5" aria-label="Vial strength"><select id="vialUnit" aria-label="Vial strength unit"><option value="mg" selected>mg</option><option value="mcg">mcg</option></select></label>
+
+      <h2>Diluent added (water)</h2>
+      <div class="chips" data-for="water">
+        <button type="button" class="chip" data-v="0.5">0.5 mL</button><button type="button" class="chip" data-v="1">1.0 mL</button><button type="button" class="chip" data-v="1.5">1.5 mL</button><button type="button" class="chip" data-v="2">2.0 mL</button><button type="button" class="chip" data-v="2.5">2.5 mL</button><button type="button" class="chip" data-v="3">3.0 mL</button>
+      </div>
+      <label class="field"><input id="water" type="number" inputmode="decimal" min="0" step="any" value="2" aria-label="Diluent in mL"><span>mL</span></label>
+
+      <h2>Syringe</h2>
+      <select id="syr" aria-label="Syringe size">
+        <option value="100">1 mL (U-100, 100 units)</option>
+        <option value="50">0.5 mL (U-100, 50 units)</option>
+        <option value="30">0.3 mL (U-100, 30 units)</option>
+      </select>
+    </div>
+
+    <div class="ccard">
+      <h2 style="margin-top:4px">Results</h2>
+      <p class="big">Draw syringe to</p>
+      <p class="bignum" id="units">–</p>
+      <div class="wrapsvg"><svg id="syrsvg" viewBox="0 0 340 90" role="img" aria-label="Syringe fill level"></svg></div>
+      <p id="msg"></p>
+      <div style="margin-top:10px">
+        <div class="crow"><span>Peptide dose</span><b id="r_dose">–</b></div>
+        <div class="crow"><span>Concentration</span><b id="r_conc">–</b></div>
+        <div class="crow"><span>Volume per dose</span><b id="r_vol">–</b></div>
+        <div class="crow"><span>Each syringe unit equals</span><b id="r_unit">–</b></div>
+        <div class="crow"><span>Full doses per vial</span><b id="r_n">–</b></div>
+      </div>
+    </div>
+    <p class="foot">Formulas: concentration (mcg/mL) = vial mg × 1000 ÷ mL water. Volume (mL) = dose (mcg) ÷ concentration. Units = volume × 100. Example values are placeholders, not recommended doses.</p>
+  </div>
+
 </div>
 
 <div id="zoom" onclick="closeZoom()">
@@ -217,5 +307,116 @@ function sendOrder(){
 }
 
 render();calc();
+
+/* ---------- TAB SWITCHING ---------- */
+function showTab(name,scroll){
+  if(name!=="calc")name="order";
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.tab===name;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-selected",on);
+  });
+  $("view-order").hidden=name!=="order";
+  $("view-calc").hidden=name!=="calc";
+  if(scroll)window.scrollTo(0,0);
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  showTab(b.dataset.tab,true);
+  try{history.replaceState(null,"",b.dataset.tab==="calc"?"#calculator":"#order");}catch(e){}
+}));
+window.addEventListener("hashchange",()=>showTab(location.hash==="#calculator"?"calc":"order"));
+showTab(location.hash==="#calculator"?"calc":"order");
+</script>
+
+<script>
+/* ---------- PEPTIDE CALCULATOR ---------- */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var dose=$('dose'),vial=$('vial'),water=$('water'),syr=$('syr'),doseUnit=$('doseUnit'),vialUnit=$('vialUnit');
+function buildVialChips(){
+  var mcg=vialUnit.value==='mcg',base=[1,2,5,10,15,20,50],h='';
+  base.forEach(function(v){var x=mcg?v*1000:v;h+='<button type="button" class="chip" data-v="'+x+'">'+x+' '+vialUnit.value+'</button>'});
+  $('vialChips').innerHTML=h;
+}
+buildVialChips();
+function buildDoseChips(){
+  var mg=doseUnit.value==='mg',vals=mg?[0.1,0.25,0.5,1,2.5]:[100,250,500,1000,2500],h='';
+  vals.forEach(function(v){h+='<button type="button" class="chip" data-v="'+v+'">'+v+' '+doseUnit.value+'</button>'});
+  $('doseChips').innerHTML=h;
+}
+buildDoseChips();
+function num(el){var v=parseFloat(el.value);return isFinite(v)?v:0}
+function fmt(n,d){return n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:0})}
+function drawSyringe(units,cap){
+  var x0=50,x1=290,y=26,h=36,w=x1-x0,s='';
+  var frac=Math.max(0,Math.min(1,units/cap));
+  s+='<rect x="8" y="'+(y+h/2-3)+'" width="30" height="6" fill="#52687e"/>';
+  s+='<rect x="38" y="'+(y+4)+'" width="14" height="'+(h-8)+'" fill="#52687e"/>';
+  s+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="none" stroke="#52687e" stroke-width="4"/>';
+  s+='<rect x="'+x0+'" y="'+(y+2)+'" width="'+(w*frac)+'" height="'+(h-4)+'" fill="var(--fill)"/>';
+  var step=cap<=30?1:5,lab=cap<=30?5:10;
+  for(var u=0;u<=cap;u+=step){
+    var px=x0+w*u/cap,major=(u%lab===0);
+    s+='<line x1="'+px+'" x2="'+px+'" y1="'+(y+h)+'" y2="'+(y+h-(major?16:9))+'" stroke="#52687e" stroke-width="1.2"/>';
+    if(major&&u>0)s+='<text x="'+px+'" y="'+(y+h+18)+'" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">'+u+'</text>';
+  }
+  s+='<rect x="'+(x1)+'" y="'+(y-10)+'" width="8" height="'+(h+20)+'" fill="#52687e"/>';
+  s+='<rect x="'+(x1+8)+'" y="'+(y+h/2-3)+'" width="34" height="6" fill="#52687e"/>';
+  s+='<rect x="'+(x1+42)+'" y="'+(y+h/2-14)+'" width="6" height="28" fill="#52687e"/>';
+  $('syrsvg').innerHTML=s;
+}
+function calc(){
+  var d=num(dose)*(doseUnit.value==='mg'?1000:1),v=num(vial)*(vialUnit.value==='mcg'?0.001:1),w=num(water),cap=parseInt(syr.value,10);
+  var msg=$('msg');msg.style.color='';msg.textContent='';
+  if(d<=0||v<=0||w<=0){
+    ['r_dose','r_conc','r_vol','r_unit','r_n'].forEach(function(i){$(i).textContent='–'});
+    $('units').textContent='–';drawSyringe(0,cap);return;
+  }
+  var conc=v*1000/w;           // mcg per mL
+  var vol=d/conc;              // mL
+  var units=vol*100;           // U-100
+  var n=Math.floor(v*1000/d);
+  $('units').textContent=fmt(units,2)+' units';
+  $('r_dose').textContent=fmt(d,2)+' mcg ('+fmt(d/1000,4)+' mg)';
+  $('r_conc').textContent=fmt(conc,1)+' mcg/mL';
+  $('r_vol').textContent=fmt(vol,3)+' mL';
+  $('r_unit').textContent=fmt(conc/100,2)+' mcg';
+  $('r_n').textContent=fmt(n,0);
+  drawSyringe(Math.min(units,cap),cap);
+  if(d>v*1000){msg.style.color='var(--warn)';msg.textContent='Dose is larger than the whole vial. Check mg vs mcg.';}
+  else if(units>cap){msg.style.color='var(--warn)';msg.textContent='Draw exceeds this syringe. Use less water or a larger syringe.';}
+  else if(units<5){msg.style.color='var(--warn)';msg.textContent='Under 5 units is hard to measure accurately. Consider more water.';}
+  else{msg.style.color='var(--ok)';msg.textContent='Draw is within syringe range.';}
+}
+function sync(){
+  document.querySelectorAll('#view-calc .chips').forEach(function(g){
+    var el=$(g.getAttribute('data-for'));
+    g.querySelectorAll('.chip').forEach(function(b){
+      b.classList.toggle('on',parseFloat(b.getAttribute('data-v'))===parseFloat(el.value));
+    });
+  });
+}
+document.querySelectorAll('#view-calc .chips').forEach(function(g){
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    $(g.getAttribute('data-for')).value=b.getAttribute('data-v');
+    sync();calc();
+  });
+});
+[dose,vial,water,syr].forEach(function(el){el.addEventListener('input',function(){sync();calc()})});
+var prevUnit='mcg';
+doseUnit.addEventListener('change',function(){
+  var cur=num(dose);
+  if(cur>0){var mcg=prevUnit==='mg'?cur*1000:cur;dose.value=parseFloat((doseUnit.value==='mg'?mcg/1000:mcg).toFixed(6));}
+  prevUnit=doseUnit.value;buildDoseChips();sync();calc();
+});
+var prevVial='mg';
+vialUnit.addEventListener('change',function(){
+  var cur=num(vial);
+  if(cur>0){var mg=prevVial==='mcg'?cur/1000:cur;vial.value=parseFloat((vialUnit.value==='mcg'?mg*1000:mg).toFixed(6));}
+  prevVial=vialUnit.value;buildVialChips();sync();calc();
+});
+sync();calc();
+})();
 </script>
 </body></html>
