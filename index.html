@@ -220,6 +220,9 @@ h1{font-size:24px;letter-spacing:1.5px}
 const P=[
 {id:1,n:"Retatrutide 10mg 3ml vial",p:100,img:"Rt10.png"},
 {id:2,n:"Retatrutide 20mg 3ml vial",p:180,img:"Rt20.png"},
+{id:16,n:"Rt5 Retatrutide 5mg vial",p:60,img:"Rt5.jpg"},
+{id:17,n:"Elora Eloralintide 5mg vial",p:120,img:"elora.jpg"},
+{id:18,n:"Terzipetide 20mg vial",p:80,img:"terzipetide.jpg"},
 {id:3,n:"Klow 80mg vial",p:120,img:"klow.png"},
 {id:4,n:"Tesamorelin 10mg + Ipamoralin 5mg blend vial 15mg",p:120,img:"tesa+ipa.png"},
 {id:5,n:"Super Shred 10ml vial",p:80,img:"Supershred.jpg"},
@@ -328,98 +331,4 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   try{history.replaceState(null,"",b.dataset.tab==="calc"?"#calculator":"#order");}catch(e){}
 }));
 window.addEventListener("hashchange",()=>showTab(location.hash==="#calculator"?"calc":"order"));
-showTab(location.hash==="#calculator"?"calc":"order");
-</script>
-
-<script>
-/* ---------- PEPTIDE CALCULATOR ---------- */
-(function(){
-var $=function(i){return document.getElementById(i)};
-var dose=$('dose'),vial=$('vial'),water=$('water'),syr=$('syr'),doseUnit=$('doseUnit'),vialUnit=$('vialUnit');
-function buildVialChips(){
-  var mcg=vialUnit.value==='mcg',base=[1,2,5,10,15,20,50],h='';
-  base.forEach(function(v){var x=mcg?v*1000:v;h+='<button type="button" class="chip" data-v="'+x+'">'+x+' '+vialUnit.value+'</button>'});
-  $('vialChips').innerHTML=h;
-}
-buildVialChips();
-function buildDoseChips(){
-  var mg=doseUnit.value==='mg',vals=mg?[0.1,0.25,0.5,1,2.5]:[100,250,500,1000,2500],h='';
-  vals.forEach(function(v){h+='<button type="button" class="chip" data-v="'+v+'">'+v+' '+doseUnit.value+'</button>'});
-  $('doseChips').innerHTML=h;
-}
-buildDoseChips();
-function num(el){var v=parseFloat(el.value);return isFinite(v)?v:0}
-function fmt(n,d){return n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:0})}
-function drawSyringe(units,cap){
-  var x0=50,x1=290,y=26,h=36,w=x1-x0,s='';
-  var frac=Math.max(0,Math.min(1,units/cap));
-  s+='<rect x="8" y="'+(y+h/2-3)+'" width="30" height="6" fill="#52687e"/>';
-  s+='<rect x="38" y="'+(y+4)+'" width="14" height="'+(h-8)+'" fill="#52687e"/>';
-  s+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="none" stroke="#52687e" stroke-width="4"/>';
-  s+='<rect x="'+x0+'" y="'+(y+2)+'" width="'+(w*frac)+'" height="'+(h-4)+'" fill="var(--fill)"/>';
-  var step=cap<=30?1:5,lab=cap<=30?5:10;
-  for(var u=0;u<=cap;u+=step){
-    var px=x0+w*u/cap,major=(u%lab===0);
-    s+='<line x1="'+px+'" x2="'+px+'" y1="'+(y+h)+'" y2="'+(y+h-(major?16:9))+'" stroke="#52687e" stroke-width="1.2"/>';
-    if(major&&u>0)s+='<text x="'+px+'" y="'+(y+h+18)+'" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">'+u+'</text>';
-  }
-  s+='<rect x="'+(x1)+'" y="'+(y-10)+'" width="8" height="'+(h+20)+'" fill="#52687e"/>';
-  s+='<rect x="'+(x1+8)+'" y="'+(y+h/2-3)+'" width="34" height="6" fill="#52687e"/>';
-  s+='<rect x="'+(x1+42)+'" y="'+(y+h/2-14)+'" width="6" height="28" fill="#52687e"/>';
-  $('syrsvg').innerHTML=s;
-}
-function calc(){
-  var d=num(dose)*(doseUnit.value==='mg'?1000:1),v=num(vial)*(vialUnit.value==='mcg'?0.001:1),w=num(water),cap=parseInt(syr.value,10);
-  var msg=$('msg');msg.style.color='';msg.textContent='';
-  if(d<=0||v<=0||w<=0){
-    ['r_dose','r_conc','r_vol','r_unit','r_n'].forEach(function(i){$(i).textContent='–'});
-    $('units').textContent='–';drawSyringe(0,cap);return;
-  }
-  var conc=v*1000/w;           // mcg per mL
-  var vol=d/conc;              // mL
-  var units=vol*100;           // U-100
-  var n=Math.floor(v*1000/d);
-  $('units').textContent=fmt(units,2)+' units';
-  $('r_dose').textContent=fmt(d,2)+' mcg ('+fmt(d/1000,4)+' mg)';
-  $('r_conc').textContent=fmt(conc,1)+' mcg/mL';
-  $('r_vol').textContent=fmt(vol,3)+' mL';
-  $('r_unit').textContent=fmt(conc/100,2)+' mcg';
-  $('r_n').textContent=fmt(n,0);
-  drawSyringe(Math.min(units,cap),cap);
-  if(d>v*1000){msg.style.color='var(--warn)';msg.textContent='Dose is larger than the whole vial. Check mg vs mcg.';}
-  else if(units>cap){msg.style.color='var(--warn)';msg.textContent='Draw exceeds this syringe. Use less water or a larger syringe.';}
-  else if(units<5){msg.style.color='var(--warn)';msg.textContent='Under 5 units is hard to measure accurately. Consider more water.';}
-  else{msg.style.color='var(--ok)';msg.textContent='Draw is within syringe range.';}
-}
-function sync(){
-  document.querySelectorAll('#view-calc .chips').forEach(function(g){
-    var el=$(g.getAttribute('data-for'));
-    g.querySelectorAll('.chip').forEach(function(b){
-      b.classList.toggle('on',parseFloat(b.getAttribute('data-v'))===parseFloat(el.value));
-    });
-  });
-}
-document.querySelectorAll('#view-calc .chips').forEach(function(g){
-  g.addEventListener('click',function(e){
-    var b=e.target.closest('.chip');if(!b)return;
-    $(g.getAttribute('data-for')).value=b.getAttribute('data-v');
-    sync();calc();
-  });
-});
-[dose,vial,water,syr].forEach(function(el){el.addEventListener('input',function(){sync();calc()})});
-var prevUnit='mcg';
-doseUnit.addEventListener('change',function(){
-  var cur=num(dose);
-  if(cur>0){var mcg=prevUnit==='mg'?cur*1000:cur;dose.value=parseFloat((doseUnit.value==='mg'?mcg/1000:mcg).toFixed(6));}
-  prevUnit=doseUnit.value;buildDoseChips();sync();calc();
-});
-var prevVial='mg';
-vialUnit.addEventListener('change',function(){
-  var cur=num(vial);
-  if(cur>0){var mg=prevVial==='mcg'?cur/1000:cur;vial.value=parseFloat((vialUnit.value==='mcg'?mg*1000:mg).toFixed(6));}
-  prevVial=vialUnit.value;buildVialChips();sync();calc();
-});
-sync();calc();
-})();
-</script>
-</body></html>
+showTab(location.hash==="#calculat
