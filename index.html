@@ -211,7 +211,7 @@ h1{font-size:24px;letter-spacing:1.5px}
 
 <div id="sumview" onclick="closeSummary()">
   <span id="sumview-close">&times;</span>
-  <img src="Product_summary_catalog_1.jpg" alt="Product Summary">
+  <img src="Product_summary_catalog_3.jpg" alt="Product Summary">
 </div>
 
 <script>
@@ -331,4 +331,134 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   try{history.replaceState(null,"",b.dataset.tab==="calc"?"#calculator":"#order");}catch(e){}
 }));
 window.addEventListener("hashchange",()=>showTab(location.hash==="#calculator"?"calc":"order"));
-showTab(location.hash==="#calculat
+showTab(location.hash==="#calculator"?"calc":"order");
+</script>
+
+<script>
+/* ---------- PEPTIDE CALCULATOR ---------- */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var dose=$('dose'),doseUnit=$('doseUnit'),vial=$('vial'),vialUnit=$('vialUnit'),water=$('water'),syr=$('syr');
+var doseVals=[100,250,500,1000,2500];   // mcg
+var vialVals=[2,5,10,15,20,30];         // mg
+
+function fmt(n,d){
+  if(!isFinite(n))return '–';
+  var s=n.toFixed(d===undefined?2:d);
+  return s.replace(/\.?0+$/,'');
+}
+
+function buildChips(boxId,vals,label,input,unitSel,unitVal){
+  var box=$(boxId);
+  box.innerHTML='';
+  vals.forEach(function(v){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip';b.dataset.v=v;
+    b.textContent=v+' '+label;
+    b.addEventListener('click',function(){
+      input.value=v;unitSel.value=unitVal;update();
+    });
+    box.appendChild(b);
+  });
+}
+buildChips('doseChips',doseVals,'mcg',dose,doseUnit,'mcg');
+buildChips('vialChips',vialVals,'mg',vial,vialUnit,'mg');
+
+// water chips (already in HTML)
+document.querySelectorAll('.chips[data-for="water"] .chip').forEach(function(b){
+  b.addEventListener('click',function(){water.value=b.dataset.v;update();});
+});
+
+function markChips(){
+  var d=parseFloat(dose.value),v=parseFloat(vial.value),w=parseFloat(water.value);
+  document.querySelectorAll('#doseChips .chip').forEach(function(c){
+    c.classList.toggle('on',doseUnit.value==='mcg'&&parseFloat(c.dataset.v)===d);
+  });
+  document.querySelectorAll('#vialChips .chip').forEach(function(c){
+    c.classList.toggle('on',vialUnit.value==='mg'&&parseFloat(c.dataset.v)===v);
+  });
+  document.querySelectorAll('.chips[data-for="water"] .chip').forEach(function(c){
+    c.classList.toggle('on',parseFloat(c.dataset.v)===w);
+  });
+}
+
+function drawSyringe(units,max){
+  var svg=$('syrsvg');
+  var x0=70,x1=290,top=25,h=40;           // barrel
+  var len=x1-x0;
+  var ratio=Math.max(0,Math.min(1,units/max));
+  var fillW=len*ratio;
+  var s='';
+  // needle
+  s+='<rect x="8" y="'+(top+h/2-1)+'" width="30" height="2" fill="#94a3b8"/>';
+  // hub
+  s+='<rect x="38" y="'+(top+8)+'" width="32" height="'+(h-16)+'" rx="3" fill="#475569"/>';
+  // barrel
+  s+='<rect x="'+x0+'" y="'+top+'" width="'+len+'" height="'+h+'" rx="4" fill="rgba(148,163,184,.12)" stroke="#94a3b8" stroke-width="2"/>';
+  // fill
+  if(fillW>0)s+='<rect x="'+x0+'" y="'+(top+2)+'" width="'+fillW+'" height="'+(h-4)+'" fill="#1e6f99"/>';
+  // tick marks
+  var step=max<=30?5:10;
+  for(var u=0;u<=max;u+=step){
+    var x=x0+len*(u/max);
+    var major=(u%(step*2)===0);
+    s+='<line x1="'+x+'" y1="'+(top+h)+'" x2="'+x+'" y2="'+(top+h+(major?10:6))+'" stroke="#94a3b8" stroke-width="1.5"/>';
+    if(major)s+='<text x="'+x+'" y="'+(top+h+22)+'" text-anchor="middle" font-size="11" fill="#94a3b8">'+u+'</text>';
+  }
+  // plunger
+  var px=x0+Math.min(fillW,len);
+  s+='<line x1="'+px+'" y1="'+(top+2)+'" x2="'+px+'" y2="'+(top+h-2)+'" stroke="#38bdf8" stroke-width="3"/>';
+  s+='<rect x="'+px+'" y="'+(top+h/2-2)+'" width="'+(x1+30-px)+'" height="4" fill="#64748b"/>';
+  s+='<rect x="'+(x1+30)+'" y="'+(top+4)+'" width="8" height="'+(h-8)+'" rx="2" fill="#64748b"/>';
+  svg.innerHTML=s;
+}
+
+function update(){
+  markChips();
+  var d=parseFloat(dose.value),v=parseFloat(vial.value),w=parseFloat(water.value),max=parseFloat(syr.value);
+  var doseMcg=d*(doseUnit.value==='mg'?1000:1);
+  var vialMcg=v*(vialUnit.value==='mg'?1000:1);
+  var msg=$('msg');
+  if(!(d>0&&v>0&&w>0)){
+    $('units').textContent='–';
+    ['r_dose','r_conc','r_vol','r_unit','r_n'].forEach(function(i){$(i).textContent='–'});
+    msg.textContent='Enter dose, vial strength and water volume.';
+    msg.style.color='var(--muted)';
+    drawSyringe(0,max);
+    return;
+  }
+  var conc=vialMcg/w;                 // mcg per mL
+  var vol=doseMcg/conc;               // mL
+  var units=vol*100;                  // U-100
+  var perUnit=conc/100;               // mcg per unit
+  var doses=Math.floor(vialMcg/doseMcg+1e-9);
+
+  $('units').textContent=fmt(units,1)+' units';
+  $('r_dose').textContent=fmt(doseMcg)+' mcg ('+fmt(doseMcg/1000,3)+' mg)';
+  $('r_conc').textContent=fmt(conc)+' mcg/mL';
+  $('r_vol').textContent=fmt(vol,3)+' mL';
+  $('r_unit').textContent=fmt(perUnit,2)+' mcg';
+  $('r_n').textContent=String(doses);
+
+  if(doseMcg>vialMcg){
+    msg.textContent='⚠ Dose is larger than the whole vial.';
+    msg.style.color='var(--warn)';
+  }else if(units>max){
+    msg.textContent='⚠ Exceeds syringe capacity. Add more water or use a larger syringe.';
+    msg.style.color='var(--warn)';
+  }else if(units<2){
+    msg.textContent='⚠ Very small volume. Add more water for an easier, more accurate draw.';
+    msg.style.color='var(--warn)';
+  }else{
+    msg.textContent='✓ Fits in the selected syringe.';
+    msg.style.color='var(--ok)';
+  }
+  drawSyringe(units,max);
+}
+
+[dose,vial,water].forEach(function(el){el.addEventListener('input',update);});
+[doseUnit,vialUnit,syr].forEach(function(el){el.addEventListener('change',update);});
+update();
+})();
+</script>
+</body></html>
